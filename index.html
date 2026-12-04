@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>翔勝企業 名古屋五日旅遊手冊</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Noto Sans TC 與 Inter 字體，提升中文手機閱讀舒適度 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            indigoDeep: '#1E3A5F',
+            indigoSoft: '#2B4C7E',
+            sakura: '#E86A73',
+            goldAccent: '#D4A038',
+            washi: '#F8F7F4',
+            hinoki: '#C59B6D',
+          },
+          boxShadow: {
+            card: '0 6px 24px -6px rgba(30, 58, 95, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #F8F7F4;
+      color: #1F2937;
+      font-size: 15px;
+      padding-bottom: 88px; /* 預留底部導覽列高度 */
+      overflow-x: hidden;
+    }
+    /* 隱藏橫向捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 手風琴展開過渡 */
+    .accordion-content {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sakura/20 selection:text-indigoDeep">
+
+  <!-- 頂部導覽列（手機友善固定頂部） -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="truncate">
+          <p class="text-sm text-stone-500 leading-none">翔勝企業股份有限公司</p>
+          <h1 class="text-base font-bold text-indigoDeep truncate mt-1">名古屋北陸五日旅遊手冊</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-6 text-sm">
+
+    <!-- 首頁英雄卡片：行程總覽與快速資訊 -->
+    <section id="sec-overview" class="rounded-3xl bg-gradient-to-br from-indigoDeep via-indigoSoft to-slate-800 text-white p-5 sm:p-6 shadow-card relative overflow-hidden">
+      <!-- 裝飾背景元素 -->
+      <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-sakura/20 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-sm font-medium mb-3">
+          <span>✈️</span>
+          <span>2026/12/05 (六) － 2026/12/09 (三)</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-wide leading-snug">
+          絕美北陸・名古屋五日遊
+        </h2>
+        <p class="text-sm sm:text-base text-stone-200 mt-1.5 leading-relaxed">
+          國寶犬山城、白川鄉合掌村、兼六園與東茶屋街、新湊松葉蟹御膳、高山老街、郡上八幡與長島三井 OUTLET。
+        </p>
+
+        <!-- 關鍵集合與航班重點卡片 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
+            <div class="text-sm text-amber-200 font-semibold flex items-center gap-1">
+              <span>🚌</span> 接駁巴士與機場集合
+            </div>
+            <p class="text-sm sm:text-base font-bold mt-1">12/05 11:10 集合 / 11:20 準時出發</p>
+            <p class="text-sm text-stone-200 mt-0.5">巴士聯絡人：張金惠 0928-004846</p>
+            <p class="text-sm text-stone-200 mt-1 pt-1 border-t border-white/10">
+              桃機一航 12:20 集合｜星宇航空 6 號櫃檯
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-3.5">
+            <div class="text-sm text-sky-200 font-semibold flex items-center gap-1">
+              <span>🧳</span> 行李額度與領隊窗口
+            </div>
+            <p class="text-sm sm:text-base font-bold mt-1">託運 1 件 23kg｜手提 1 件 7kg</p>
+            <p class="text-sm text-stone-200 mt-0.5">領隊 張少鈞：台 0939-775-408 / 日 050-3690-5408</p>
+            <p class="text-sm text-stone-200 mt-1 pt-1 border-t border-white/10">
+              山富窗口 陳俊寧：0916-392-426
+            </p>
+          </div>
+        </div>
+
+        <!-- 星宇航班表 -->
+        <div class="mt-4 rounded-2xl bg-black/20 backdrop-blur-sm border border-white/10 p-3.5">
+          <div class="text-sm font-semibold text-stone-200 mb-2 flex items-center justify-between">
+            <span>星宇航空 JX 航班時刻表</span>
+            <span class="text-sm text-amber-200">當地時間</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-3 py-2">
+              <div>
+                <span class="font-bold text-amber-200">12/05(六)</span>
+                <span class="ml-2 font-semibold">JX838</span>
+              </div>
+              <div class="text-right">
+                <span class="font-medium">桃園 14:55</span>
+                <span class="mx-1.5 text-stone-300">➔</span>
+                <span class="font-medium">名古屋 18:30</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-3 py-2">
+              <div>
+                <span class="font-bold text-amber-200">12/09(三)</span>
+                <span class="ml-2 font-semibold">JX839</span>
+              </div>
+              <div class="text-right">
+                <span class="font-medium">名古屋 20:15</span>
+                <span class="mx-1.5 text-stone-300">➔</span>
+                <span class="font-medium">桃園 22:50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 每日行程區塊 -->
+    <section id="sec-itinerary" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-indigoDeep flex items-center gap-2">
+            <span>🗓️</span>
+            <span>每日行程、餐食與住宿</span>
+          </h2>
+          <p class="text-sm text-stone-500 mt-0.5">點選日期切換，查看當日景點、餐食與住宿飯店</p>
+        </div>
+      </div>
+
+      <!-- 手機友善橫向滑動日期選擇器 -->
+      <div id="day-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="行程天數切換">
+        <!-- 由 JavaScript 動態渲染 -->
+      </div>
+
+      <!-- 單日行程內容容器 -->
+      <div id="day-detail-container" class="space-y-4">
+        <!-- 由 JavaScript 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- 日幣匯率換算器（日幣 * 0.21 = 台幣） -->
+    <section id="sec-converter" class="rounded-3xl bg-white p-5 shadow-card border border-stone-200/70 space-y-3.5">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-indigoDeep flex items-center gap-2">
+          <span>💱</span>
+          <span>日幣匯率換算（JPY → TWD）</span>
+        </h2>
+        <p class="text-sm text-stone-500 mt-0.5">固定匯率試算：日幣 × 0.21 ＝ 台幣</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+        <div>
+          <label for="jpy-amount-input" class="block text-sm font-semibold text-stone-600 mb-1.5">
+            輸入日幣金額（¥）
+          </label>
+          <input
+            id="jpy-amount-input"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            placeholder="例如：5000"
+            oninput="updateCurrencyConverter()"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/70 px-3.5 py-2.5 text-base font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-indigoSoft focus:bg-white transition"
+          />
+        </div>
+
+        <div class="rounded-2xl bg-amber-50/80 border border-amber-200/70 px-4 py-2.5">
+          <div class="text-sm font-semibold text-amber-800">換算台幣金額（約）</div>
+          <div id="twd-result-text" class="text-xl font-black text-indigoDeep mt-0.5">NT$ 0</div>
+        </div>
+      </div>
+
+      <!-- 常用金額快速鍵 -->
+      <div class="flex flex-wrap gap-2 pt-0.5">
+        <button type="button" onclick="setQuickJpy(500)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold active:scale-95 transition">¥500</button>
+        <button type="button" onclick="setQuickJpy(1000)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold active:scale-95 transition">¥1,000</button>
+        <button type="button" onclick="setQuickJpy(3000)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold active:scale-95 transition">¥3,000</button>
+        <button type="button" onclick="setQuickJpy(5000)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold active:scale-95 transition">¥5,000</button>
+        <button type="button" onclick="setQuickJpy(10000)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold active:scale-95 transition">¥10,000</button>
+        <button type="button" onclick="setQuickJpy(0)" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-sm font-semibold active:scale-95 transition">清除</button>
+      </div>
+    </section>
+
+    <!-- 旅遊須知與實用規範區塊 -->
+    <section id="sec-guides" class="space-y-3">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-indigoDeep flex items-center gap-2">
+          <span>📘</span>
+          <span>出入境、退稅、泡湯與攜帶須知</span>
+        </h2>
+        <p class="text-sm text-stone-500 mt-0.5">依手冊整理重點，點選項目可展開或收合詳細說明</p>
+      </div>
+
+      <!-- 須知分類標籤 -->
+      <div id="guide-category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- 由 JavaScript 動態渲染 -->
+      </div>
+
+      <!-- 手風琴列表容器 -->
+      <div id="guide-accordion-container" class="space-y-2.5">
+        <!-- 由 JavaScript 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- 旅程筆記（本地儲存） -->
+    <section id="sec-journal" class="rounded-3xl bg-white p-5 shadow-card border border-stone-200/70 space-y-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-indigoDeep flex items-center gap-2">
+            <span>✍️</span>
+            <span>旅途隨手筆記</span>
+          </h2>
+          <p class="text-sm text-stone-500 mt-0.5">記錄想買的伴手禮、美食心得或旅途小感想（自動存於本機）</p>
+        </div>
+        <span id="journal-save-badge" class="text-sm px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium">
+          已自動儲存
+        </span>
+      </div>
+      <textarea
+        id="travel-journal-input"
+        rows="4"
+        placeholder="例如：白川鄉合掌村拍照、東茶屋街金箔冰淇淋、長島三井 OUTLET 想逛的品牌..."
+        class="w-full rounded-2xl border border-stone-200 bg-stone-50/60 p-3.5 text-sm sm:text-base text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigoSoft focus:bg-white transition"
+      ></textarea>
+    </section>
+
+    <!-- 旅行社與環保旅遊資訊 -->
+    <footer class="rounded-3xl bg-stone-100 border border-stone-200/80 p-5 text-sm text-stone-600 space-y-2.5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <span class="font-bold text-indigoDeep text-base">山富國際旅行社股份有限公司</span>
+        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-sm">
+          🌿 銀級環保旅行業・ESG 綠色旅遊
+        </span>
+      </div>
+      <p class="leading-relaxed">
+        響應環保旅遊，建議自備牙膏、牙刷、拖鞋、梳子等個人盥洗用品與環保杯/餐具，旅途中隨手做好垃圾分類。
+      </p>
+      <div class="pt-2 border-t border-stone-200 space-y-1 text-stone-600">
+        <p>高雄分公司：高雄市前金區五福三路63號10樓</p>
+        <p>業務專員：陳俊寧 Vincent Chen｜行動電話：0916-392-426｜電話：07-9743398 #7202</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 底部固定導覽列（手機單手操作友善） -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-lg">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+      <a href="#sec-overview" class="nav-link flex flex-col items-center justify-center gap-0.5 text-indigoDeep font-semibold text-sm active:scale-95 transition">
+        <span class="text-base">✈️</span>
+        <span>總覽/航班</span>
+      </a>
+      <a href="#sec-itinerary" class="nav-link flex flex-col items-center justify-center gap-0.5 text-stone-500 hover:text-indigoDeep text-sm active:scale-95 transition">
+        <span class="text-base">🗓️</span>
+        <span>每日行程</span>
+      </a>
+      <a href="#sec-converter" class="nav-link flex flex-col items-center justify-center gap-0.5 text-stone-500 hover:text-indigoDeep text-sm active:scale-95 transition">
+        <span class="text-base">💱</span>
+        <span>匯率換算</span>
+      </a>
+      <a href="#sec-guides" class="nav-link flex flex-col items-center justify-center gap-0.5 text-stone-500 hover:text-indigoDeep text-sm active:scale-95 transition">
+        <span class="text-base">📘</span>
+        <span>旅遊須知</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- 輕量提示吐司（取代 alert） -->
+  <div id="toast-banner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-indigoDeep text-white text-xs font-medium shadow-lg">
+    已複製到剪貼簿
+  </div>
+
+  <script>
+    // =========================================================================
+    // 每日行程、餐食與當日住宿資料（依 PDF 手冊整理，不含分組/分桌/分房）
+    // =========================================================================
+    const ITINERARY_DAYS = [
+      {
+        day: 1,
+        dateLabel: '12/05 (六)',
+        title: '桃園國際機場 / 名古屋中部國際空港 → 名古屋飯店',
+        summary: '名古屋是愛知縣首府，介於東京與京都之間，有「中京」之稱，為日本第四大城與中部交通樞紐。抵達後前往飯店休息。',
+        spots: [
+          {
+            name: '名古屋市區與抵達入住',
+            badge: '抵達休息',
+            desc: '搭乘星宇航空 JX838（14:55 桃園出發、18:30 抵達名古屋），抵達後前往飯店辦理入住並休息。'
+          }
+        ],
+        meals: {
+          breakfast: 'X（溫暖的家）',
+          lunch: 'X（溫暖的家）',
+          dinner: '機上精緻餐食 + 壽司餐盒 + 飲品'
+        },
+        hotel: {
+          name: '公主花園酒店 Princess Garden Hotel',
+          tel: '052-262-4111',
+          address: '〒460-0008 愛知県名古屋市中区栄3-13-31'
+        }
+      },
+      {
+        day: 2,
+        dateLabel: '12/06 (日)',
+        title: '犬山城城下町 → 三光稻荷神社 → 白川鄉合掌村 → 金澤飯店',
+        summary: '走訪日本現存十二天守之一國寶犬山城、體驗錢洗祈福，再前往世界文化遺產白川鄉合掌村感受童話山村風情。',
+        spots: [
+          {
+            name: '國寶白帝城・犬山城與城下町散策',
+            badge: '現存12天守',
+            desc: '建於 1537 年的國寶城樓（又稱白帝城），為 16 世紀武士城池建築典範，可遠眺木曾川與城下町風光。'
+          },
+          {
+            name: '三光稻荷神社',
+            badge: '錢洗祈福',
+            desc: '位於犬山城山腳下，以祈求戀愛良緣與財運聞名，可體驗「錢洗」祈福，境內繪馬牆充滿人氣。'
+          },
+          {
+            name: '世界文化遺產・白川鄉合掌村',
+            badge: '世界遺產',
+            desc: '以獨特合掌造建築聞名的聯合國教科文組織登錄世界遺產，山村景色如童話般迷人。'
+          }
+        ],
+        meals: {
+          breakfast: '飯店精緻早餐',
+          lunch: '日式風味鄉土御膳',
+          dinner: '涮涮鍋 + 壽司 + 天婦羅吃到飽 + 軟飲無限暢飲'
+        },
+        hotel: {
+          name: 'MYSTAYS金澤城堡 HOTEL MYSTAYS Kanazawa Castle',
+          tel: '076-223-6300',
+          address: '〒920-0852 石川県金沢市此花町10-17'
+        }
+      },
+      {
+        day: 3,
+        dateLabel: '12/07 (一)',
+        title: '兼六園 → 東茶屋街（贈金箔冰淇淋） → 庄川峽遊船 → 富山飯店',
+        summary: '漫步日本三大名園兼六園與江戶風情東茶屋街，品嚐特別贈送的金箔冰淇淋，午後搭乘庄川峽遊船欣賞山水秘境。',
+        spots: [
+          {
+            name: '日本三大名園・兼六園',
+            badge: '特別名勝',
+            desc: '江戶時代林泉回遊式庭園，兼具「宏大、幽邃、人力、蒼古、水泉、眺望」六勝之美。'
+          },
+          {
+            name: '東茶屋街（特別贈送★金箔冰淇淋）',
+            badge: '贈金箔冰淇淋',
+            desc: '金澤最具江戶風情的茶屋街，保留百年木造老屋，與京都祇園並稱日本二大茶屋街。'
+          },
+          {
+            name: '庄川峽（特別安排★搭船遊湖）',
+            badge: '搭船遊湖',
+            desc: '富山縣絕美峽谷，山水相映、景色寧靜壯麗，搭乘遊船感受峽谷自然風光。'
+          }
+        ],
+        meals: {
+          breakfast: '飯店精緻早餐',
+          lunch: '金澤風味定食',
+          dinner: '燒肉吃到飽'
+        },
+        hotel: {
+          name: '富山全日空皇冠假日酒店 ANA Crowne Plaza Toyama',
+          tel: '0570-04-1080',
+          address: '〒930-0084 富山県富山市大手町2番3号'
+        }
+      },
+      {
+        day: 4,
+        dateLabel: '12/08 (二)',
+        title: '富岩運河環水公園 → 新湊海鮮市場（松葉蟹御膳） → 高山老街 → 高山陣屋 → 高山溫泉飯店',
+        summary: '造訪最美水岸星巴克、見學螃蟹競標並享用一人一整隻松葉蟹御膳，再走逛米其林三星高山老街與高山陣屋。',
+        spots: [
+          {
+            name: '富岩運河環水公園・世界最美星巴克',
+            badge: '水岸景觀',
+            desc: '被富岩運河包圍的水岸公園，綠意盎然，園內星巴克以大片玻璃景觀聞名。'
+          },
+          {
+            name: '新湊海鮮市場（★達人競標見學 + 一人一整隻松葉蟹御膳）',
+            badge: '整隻松葉蟹',
+            desc: '富山灣海鮮寶庫，近距離參觀螃蟹競標實況，並品嚐一人一整隻松葉蟹豐富御膳。'
+          },
+          {
+            name: '米其林三星★★★ 飛驒小京都・高山老街',
+            badge: '米其林三星',
+            desc: '上三之町傳統街道，黑色木造老屋林立，散發懷舊的江戶古街氛圍。'
+          },
+          {
+            name: '高山陣屋（★入內參觀）',
+            badge: '入內參觀',
+            desc: '日本唯一現存的江戶幕府代官所，深入了解高山地區的歷史與文化。'
+          }
+        ],
+        meals: {
+          breakfast: '飯店精緻早餐',
+          lunch: '松葉蟹豐富御膳（一人一整隻）',
+          dinner: '飯店內用迎賓會席料理'
+        },
+        hotel: {
+          name: '飛驒高山溫泉飛驒廣場飯店 Hida Hotel Plaza',
+          tel: '0577-33-4600',
+          address: '〒506-0009 岐阜縣高山市花岡町2丁目60番地'
+        }
+      },
+      {
+        day: 5,
+        dateLabel: '12/09 (三)',
+        title: '郡上八幡博物館 → 免稅店 → 三井 OUTLET PARK 爵士之夢長島 → 名古屋 / 桃園',
+        summary: '欣賞郡上八幡祭典舞蹈與邊走邊吃套組，前往免稅店與長島三井 OUTLET 盡情逛街，隨後搭機平安返台。',
+        spots: [
+          {
+            name: '郡上八幡博物館（★祭典舞蹈見學 + 邊走邊吃三件好玩蒐集套組）',
+            badge: '郡上踊見學',
+            desc: '以「水、歷史、技・郡上踊」四大主題展示在地文化，欣賞擁有 400 多年歷史的郡上踊現場演出。'
+          },
+          {
+            name: '免稅店',
+            badge: '伴手禮採買',
+            desc: '選購日本當地人氣商品與伴手禮。'
+          },
+          {
+            name: '三井 OUTLET PARK 爵士之夢長島',
+            badge: '歐風OUTLET',
+            desc: '集結超過 260 間店舖，於歐風街景中悠閒購物，隨後前往名古屋中部國際空港搭乘 JX839（20:15 起飛、22:50 抵達桃園）。'
+          }
+        ],
+        meals: {
+          breakfast: '飯店享用早餐',
+          lunch: '飛驒牛朴葉燒御膳',
+          dinner: 'X（機上精緻餐食）'
+        },
+        hotel: {
+          name: '溫暖的家',
+          tel: '',
+          address: '平安返抵台灣，結束愉快旅程'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 旅遊須知資料（依手冊整理）
+    // =========================================================================
+    const GUIDE_CATEGORIES = [
+      { id: 'all', label: '全部須知' },
+      { id: 'flight', label: '出境與行動電源' },
+      { id: 'tax', label: '日本退稅新制' },
+      { id: 'entry', label: '日台入出境規範' },
+      { id: 'travel', label: '住宿/泡湯/旅遊' }
+    ];
+
+    const GUIDE_ITEMS = [
+      {
+        cat: 'flight',
+        title: '出境流程與必備證件',
+        tag: '出發準備',
+        points: [
+          '請確認持有有效護照（效期需 6 個月以上）、簽證與機票。',
+          '流程：1. 航班報到領取登機證與託運行李收據 → 2. 託運行李 → 3. 隨身行李安全檢查 → 4. 護照查驗 → 5. 依登機口準備登機。',
+          '刀械、槍械、易燃噴霧（如髮膠）、尖銳工具（如剪刀等）禁止攜帶上機，請配合安檢人員指示。'
+        ]
+      },
+      {
+        cat: 'flight',
+        title: '行動電源 100Wh以內 規範',
+        tag: '搭機必看',
+        points: [
+          '行動電源 100Wh以內 規範：限個人自用並符合航空公司容量與數量限制，必須隨身攜帶。',
+          '禁止放置於託運行李中，航程與使用期間亦不可邊充電邊使用。'
+        ]
+      },
+      {
+        cat: 'tax',
+        title: '日本退稅新制（2026年11月1日起適用・先付後退）',
+        tag: '購物退稅',
+        points: [
+          '購物時先支付含稅價；同一店家、同一天未稅合計滿 5,000 日圓即可申請（一般消費稅 10%，符合條件食品/飲料等適用 8%）。',
+          '購買時出示護照並登錄退稅資料，商品需保留供離境時海關確認，海關確認前請勿先託運免稅商品。',
+          '購買日起 90 天內出境，託運行李前先在出境大廳完成海關確認（可連專用 Wi-Fi Customs_WiFi_For_TaxRefund / 密碼 jcustoms 使用 Visit Japan Web 或機場退稅機台），再依店家/合作業者安排領取退款。'
+        ]
+      },
+      {
+        cat: 'entry',
+        title: '入境日本注意事項與免稅額度',
+        tag: '日本海關',
+        points: [
+          '酒類最多 3 瓶（每瓶約 760ml）；香水最多 2 盎司（約 50ml）；菸草類限年滿 20 歲，紙菸最多 200 支、雪茄最多 50 支或其他菸草合計 250g。',
+          '其他物品（衣物、電器、包包、飾品等）合計海外市價 20 萬日圓以下；單件逾 20 萬日圓或同一品目多件合計逾 1 萬日圓需留意計算或申報規定。',
+          '攜帶現金、旅行支票、有價證券總值達 100 萬日圓以上，或純度 90% 以上黃金達 1 公斤以上須另行申報。',
+          '肉類及肉製品、動植物產品等嚴禁攜入，違規恐面臨高額罰款或刑責；入境日本需填寫誠實申報單。'
+        ]
+      },
+      {
+        cat: 'entry',
+        title: '入境台灣免稅額度與藥妝攜帶規範',
+        tag: '台灣海關',
+        points: [
+          '酒類年滿 18 歲每人免稅 1.5 公升（總量上限 5 公升）；菸草類年滿 20 歲每人可免稅攜帶紙菸 200 支 / 雪茄 25 支 / 菸絲 1 磅（三擇一）。',
+          '個人及家用物品免稅總額新台幣 35,000 元；自用舊物每件完稅價格未逾新台幣 10,000 元；新台幣現鈔逾 100,000 元、人民幣現鈔逾 20,000 元、外幣逾等值美金 10,000 元、黃金逾等值美金 20,000 元須申報。',
+          '化妝品類（未含藥用成分）、錠狀/膠囊狀食品、非處方西藥、中藥製劑每種最多 12 瓶/盒/條/支，合計不超過 36；日拋隱形眼鏡單一度數限 60 片（限 1 種品牌、2 種度數）；中藥材每種限 1 公斤、合計上限 12 種。肉類及肉製品、生鮮水果等須符合檢疫規定，不確定請走紅線申報。'
+        ]
+      },
+      {
+        cat: 'travel',
+        title: '住宿、泡湯禮儀與日本旅遊提醒',
+        tag: '生活須知',
+        points: [
+          '日本飯店房間較小且多為二人房或雙床房，部分房型無法加床；部分飯店不主動提供盥洗用品，建議自備，整理行李建議在入口處進行。',
+          '房間內全面禁菸，違規恐收高額清潔費或罰款；電視出現「有料確認」代表付費頻道，請勿誤按。',
+          '泡湯前先取下飾品並將身體沖洗乾淨，緩慢入池，每次約 10～15 分鐘並適時休息補水；勿在池內洗頭、嬉戲或泡澡過久，心血管疾病或高血壓者請注意身體狀況。',
+          '日本電壓為 100V，請自備轉接頭；日本汽車為左側通行，過馬路請先看右側；上下遊覽車請準時並保持車內整潔（每日行車時間不得超過 10 小時）。'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 狀態與渲染函式
+    // =========================================================================
+    let selectedDayIndex = 0;
+    let selectedGuideCategory = 'all';
+
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs');
+      if (!container) return;
+
+      container.innerHTML = ITINERARY_DAYS.map((d, idx) => {
+        const active = idx === selectedDayIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectDay(${idx})"
+            class="shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition active:scale-95 ${
+              active
+                ? 'bg-indigoDeep text-white shadow-md'
+                : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-50'
+            }"
+          >
+            <div>DAY ${d.day}</div>
+            <div class="text-sm font-normal ${active ? 'text-amber-200' : 'text-stone-500'} mt-0.5">${d.dateLabel}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(index) {
+      selectedDayIndex = index;
+      renderDayTabs();
+      renderDayDetail();
+    }
+
+    function renderDayDetail() {
+      const container = document.getElementById('day-detail-container');
+      if (!container) return;
+
+      const dayData = ITINERARY_DAYS[selectedDayIndex];
+      if (!dayData) return;
+
+      const spotsHtml = dayData.spots.map(spot => `
+        <div class="rounded-2xl bg-stone-50/90 border border-stone-200/70 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="text-base font-bold text-stone-900">${spot.name}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-900 text-sm font-semibold">
+              ${spot.badge}
+            </span>
+          </div>
+          <p class="text-sm text-stone-600 leading-relaxed">${spot.desc}</p>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <article class="rounded-3xl bg-white p-5 shadow-card border border-stone-200/70 space-y-4">
+          <div class="border-b border-stone-100 pb-3.5">
+            <div class="flex items-center gap-2 text-sm font-bold text-sakura">
+              <span>DAY ${dayData.day}</span>
+              <span>•</span>
+              <span>${dayData.dateLabel}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-indigoDeep mt-1 leading-snug">
+              ${dayData.title}
+            </h3>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+              ${dayData.summary}
+            </p>
+          </div>
+
+          <!-- 當日行程重點 -->
+          <div class="space-y-2.5">
+            <div class="text-sm font-bold text-stone-500 uppercase tracking-wider">行程亮點</div>
+            ${spotsHtml}
+          </div>
+
+          <!-- 當日餐食 -->
+          <div class="rounded-2xl bg-washi border border-stone-200/70 p-3.5 space-y-2">
+            <div class="text-sm font-bold text-indigoDeep flex items-center gap-1.5">
+              <span>🍽️</span>
+              <span>當日餐食安排</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+              <div class="bg-white rounded-xl p-2.5 border border-stone-100">
+                <span class="text-stone-500 block text-sm">早餐</span>
+                <span class="font-semibold text-stone-800">${dayData.meals.breakfast}</span>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-stone-100">
+                <span class="text-stone-500 block text-sm">午餐</span>
+                <span class="font-semibold text-stone-800">${dayData.meals.lunch}</span>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-stone-100">
+                <span class="text-stone-500 block text-sm">晚餐</span>
+                <span class="font-semibold text-stone-800">${dayData.meals.dinner}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 當晚住宿飯店 -->
+          <div class="rounded-2xl bg-indigoDeep/5 border border-indigoDeep/15 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-indigoSoft">🏨 當晚住宿</div>
+              <div class="text-base font-extrabold text-indigoDeep mt-0.5">${dayData.hotel.name}</div>
+              <div class="text-sm text-stone-600 mt-0.5">${dayData.hotel.address}</div>
+              ${dayData.hotel.tel ? `<div class="text-sm text-stone-500 mt-0.5">電話：${dayData.hotel.tel}</div>` : ''}
+            </div>
+            ${dayData.hotel.tel ? `
+              <button
+                type="button"
+                onclick="copyText('${dayData.hotel.name}')"
+                class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm font-semibold text-indigoDeep hover:bg-stone-50 active:scale-95 transition"
+              >
+                複製飯店名
+              </button>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 匯率換算器（日幣 * 0.21 = 台幣）
+    // =========================================================================
+    function updateCurrencyConverter() {
+      const input = document.getElementById('jpy-amount-input');
+      const resultEl = document.getElementById('twd-result-text');
+      if (!input || !resultEl) return;
+
+      const val = parseFloat(input.value);
+      if (isNaN(val) || val < 0) {
+        resultEl.textContent = 'NT$ 0';
+        return;
+      }
+
+      const twd = val * 0.21;
+      const formatted = Number.isInteger(twd)
+        ? twd.toLocaleString('zh-TW')
+        : twd.toLocaleString('zh-TW', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+
+      resultEl.textContent = `NT$ ${formatted}`;
+    }
+
+    function setQuickJpy(amount) {
+      const input = document.getElementById('jpy-amount-input');
+      if (!input) return;
+      input.value = amount === 0 ? '' : String(amount);
+      updateCurrencyConverter();
+    }
+
+    // =========================================================================
+    // 旅遊須知分類與手風琴渲染
+    // =========================================================================
+    function renderGuideCategories() {
+      const container = document.getElementById('guide-category-tabs');
+      if (!container) return;
+
+      container.innerHTML = GUIDE_CATEGORIES.map(cat => {
+        const active = cat.id === selectedGuideCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectGuideCategory('${cat.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-full text-sm font-bold transition active:scale-95 ${
+              active
+                ? 'bg-indigoSoft text-white shadow-sm'
+                : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-50'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGuideCategory(catId) {
+      selectedGuideCategory = catId;
+      renderGuideCategories();
+      renderGuideAccordion();
+    }
+
+    function renderGuideAccordion() {
+      const container = document.getElementById('guide-accordion-container');
+      if (!container) return;
+
+      const list = selectedGuideCategory === 'all'
+        ? GUIDE_ITEMS
+        : GUIDE_ITEMS.filter(item => item.cat === selectedGuideCategory);
+
+      container.innerHTML = list.map((item, idx) => {
+        const bodyId = `guide-body-${selectedGuideCategory}-${idx}`;
+        const iconId = `guide-icon-${selectedGuideCategory}-${idx}`;
+        const defaultOpen = idx === 0;
+        return `
+          <div class="rounded-2xl bg-white border border-stone-200/80 shadow-xs overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleGuideItem('${bodyId}', '${iconId}')"
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-stone-50/70 transition"
+            >
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-indigoDeep/10 text-indigoDeep text-sm font-bold">
+                  ${item.tag}
+                </span>
+                <span class="text-sm sm:text-base font-bold text-stone-800 truncate">${item.title}</span>
+              </div>
+              <span id="${iconId}" class="text-stone-400 font-bold text-base shrink-0 transition-transform ${defaultOpen ? 'rotate-180' : ''}">
+                ⌄
+              </span>
+            </button>
+            <div id="${bodyId}" class="${defaultOpen ? 'block' : 'hidden'} px-4 pb-4 pt-2 border-t border-stone-100">
+              <ul class="space-y-2 text-sm text-stone-600 leading-relaxed list-disc pl-4">
+                ${item.points.map(pt => `<li>${pt}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleGuideItem(bodyId, iconId) {
+      const bodyEl = document.getElementById(bodyId);
+      const iconEl = document.getElementById(iconId);
+      if (!bodyEl) return;
+
+      const isHidden = bodyEl.classList.contains('hidden');
+      if (isHidden) {
+        bodyEl.classList.remove('hidden');
+        if (iconEl) iconEl.classList.add('rotate-180');
+      } else {
+        bodyEl.classList.add('hidden');
+        if (iconEl) iconEl.classList.remove('rotate-180');
+      }
+    }
+
+    // =========================================================================
+    // 旅途筆記本地儲存
+    // =========================================================================
+    function initJournal() {
+      const textarea = document.getElementById('travel-journal-input');
+      const badge = document.getElementById('journal-save-badge');
+      if (!textarea) return;
+
+      const STORAGE_KEY = 'nagoya_2026_journal_notes';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          textarea.value = saved;
+        }
+      } catch (e) {
+        // 忽略無痕模式或儲存限制錯誤
+      }
+
+      textarea.addEventListener('input', () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, textarea.value);
+          if (badge) {
+            badge.textContent = '已自動儲存';
+          }
+        } catch (e) {
+          if (badge) {
+            badge.textContent = '無法儲存';
+          }
+        }
+      });
+    }
+
+    // 初始化所有畫面元件
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDayTabs();
+      renderDayDetail();
+      renderGuideCategories();
+      renderGuideAccordion();
+      updateCurrencyConverter();
+      initJournal();
+    });
+  </script>
+</body>
+</html>
